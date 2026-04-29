@@ -9,6 +9,7 @@ interface AppState {
   setPin: (p: string) => void;
   setContacts: (c: Contact[]) => void;
   addAlert: (a: Alert) => void;
+  reset: () => void;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -27,6 +28,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
       setPin: setPinState,
       setContacts: setContactsState,
       addAlert: (a) => setAlerts(prev => [a, ...prev]),
+      reset: () => { setName(""); setPhone(""); setPinState(""); setContactsState([]); setAlerts([]); },
     }}>{children}</Ctx.Provider>
   );
 };
