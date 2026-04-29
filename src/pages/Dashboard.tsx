@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useApp } from "@/context/AppContext";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { StatusBar } from "@/components/StatusBar";
+import { BottomNav } from "@/components/BottomNav";
 import { Shield, Phone, Power, Activity, MapPin, Bell, ChevronRight, CheckCircle2 } from "lucide-react";
 
 export default function Dashboard() {
