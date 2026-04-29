@@ -13,14 +13,26 @@ export default function Dashboard() {
   return (
     <PhoneFrame>
       <StatusBar />
-      <div className="px-5 pt-4 pb-6 h-[calc(100%-32px)] overflow-y-auto bg-hero">
+      <div className="px-5 pt-4 pb-24 h-[calc(100%-32px)] overflow-y-auto bg-hero">
         <div className="flex items-center justify-between mb-5">
           <div>
             <p className="text-xs text-muted-foreground">Welcome back</p>
             <h1 className="text-xl font-bold">{firstName}</h1>
           </div>
-          <div className="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center font-bold text-primary-foreground shadow-glow">
-            {firstName[0]?.toUpperCase()}
+          <div className="flex items-center gap-2">
+            <button onClick={() => nav("/notifications")}
+              className="relative w-10 h-10 rounded-full glass flex items-center justify-center">
+              <Bell className="w-4 h-4" />
+              {alerts.length > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-destructive text-white text-[9px] font-bold flex items-center justify-center">
+                  {alerts.length}
+                </span>
+              )}
+            </button>
+            <button onClick={() => nav("/profile")}
+              className="w-10 h-10 rounded-full bg-gradient-primary flex items-center justify-center font-bold text-primary-foreground shadow-glow">
+              {firstName[0]?.toUpperCase()}
+            </button>
           </div>
         </div>
 
