@@ -31,8 +31,28 @@ export default function Tracking() {
           className="absolute inset-0 w-full h-full border-0"
           loading="lazy"
           allowFullScreen
-          src={`https://www.google.com/maps?q=${LAT},${LNG}&z=17&output=embed`}
+          src={`https://www.google.com/maps?q=${LAT},${LNG}&z=18&output=embed`}
         />
+
+        {/* Centered custom marker overlay (perfect pin) */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[calc(50%+96px)] z-20">
+          <div className="relative flex flex-col items-center">
+            {/* ripple rings */}
+            <div className="absolute top-2 w-16 h-16 rounded-full bg-red-500/30 animate-ripple" />
+            <div className="absolute top-2 w-16 h-16 rounded-full bg-red-500/30 animate-ripple" style={{ animationDelay: "0.8s" }} />
+            {/* pin */}
+            <div className="relative">
+              <div className="w-12 h-12 rounded-full bg-gradient-danger flex items-center justify-center shadow-danger border-[3px] border-white">
+                <MapPin className="w-6 h-6 text-white fill-white/30" strokeWidth={2.5} />
+              </div>
+              <div className="mx-auto -mt-1 w-0 h-0 border-l-[8px] border-r-[8px] border-t-[12px] border-l-transparent border-r-transparent border-t-red-600 drop-shadow" />
+            </div>
+            {/* label */}
+            <div className="mt-1 px-2.5 py-1 rounded-full bg-white shadow-lg">
+              <p className="text-[10px] font-bold text-[#202124] whitespace-nowrap">📍 Stolen Device</p>
+            </div>
+          </div>
+        </div>
 
         {/* Top search bar overlay (Google Maps style) */}
         <div className="absolute top-2 left-3 right-3 z-30">
